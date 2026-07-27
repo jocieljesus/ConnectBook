@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConnectBook — Dashboard de Trocas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="profile">
+        <div class="avatar">ES</div>
+        <div class="profile-info">
+          <span class="profile-name">Estudante Senac</span>
+          <span class="profile-handle">@senac.df</span>
+        </div>
+      </div>
+      <span class="campus-pill"><span class="dot"></span>Campus SCS</span>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          Feed de Trocas
+        </a>
+        <a href="estante.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Minha Estante
+        </a>
+        <a href="conversas.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Conversas
+        </a>
+        <a href="configuracoes.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configurações
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="nav-item" id="logoutBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="topbar">
+      <div class="brand">ConnectBook</div>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar por título, autor ou curso">
+      </div>
+      <div class="bell-wrap" id="bellWrap">
+        <div class="bell">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge" id="notifBadge"></span>
+        </div>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-head">
+            <span>Notificações</span>
+            <button id="markAllRead">Marcar como lidas</button>
+          </div>
+          <div class="notif-list">
+            <div class="notif-item">
+              <span class="dot-ind"></span>
+              <div>
+                <p>Ana Souza enviou uma mensagem sobre <strong>Código Limpo</strong>.</p>
+                <p class="n-time">há 2 min</p>
+              </div>
+            </div>
+            <div class="notif-item">
+              <span class="dot-ind"></span>
+              <div>
+                <p>Sua troca de <strong>Cálculo Volume 1</strong> foi confirmada.</p>
+                <p class="n-time">há 1 hora</p>
+              </div>
+            </div>
+            <div class="notif-item read">
+              <span class="dot-ind"></span>
+              <div>
+                <p>Novo livro disponível no seu campus: <strong>Arquitetura Limpa</strong>.</p>
+                <p class="n-time">Ontem</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Olá, Acadêmico.</h1>
+      <p>Encontramos 12 livros de Cálculo e 8 de Algoritmos disponíveis para troca hoje no seu campus.</p>
+      <button class="hero-btn" id="verRecomendacoesBtn">Ver Recomendações
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- TROCAS ATIVAS + SUGESTÕES -->
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <div class="left">
+            <h2>Minhas Trocas Ativas</h2>
+            <span class="tag-progress">3 em andamento</span>
+          </div>
+          <a href="#" class="see-all" id="verTodasTrocas">Ver todas</a>
+        </div>
+
+        <div class="trade-cards">
+          <div class="trade-card">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=100&h=140&fit=crop" alt="Cálculo Volume 1">
+            <div class="trade-info">
+              <p class="title">Cálculo Volume 1</p>
+              <p class="author">James Stewart</p>
+              <span class="status-pill aguardando">Recebido</span>
+              <div class="aux-label">Aguardando Envio</div>
+              <div class="progress-row">
+                <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
+                <span class="progress-pct">75%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="trade-card">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1509266272358-7701da638078?w=100&h=140&fit=crop" alt="Introdução à Algoritmos">
+            <div class="trade-info">
+              <p class="title">Intr. à Algoritmos</p>
+              <p class="author">Thomas Cormen</p>
+              <span class="status-pill pendente">Pendente</span>
+              <div class="aux-label">Solicitação enviada</div>
+              <div class="progress-row">
+                <div class="progress-track"><div class="progress-fill low" style="width:25%"></div></div>
+                <span class="progress-pct">25%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="trade-card hidden-extra">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&h=140&fit=crop" alt="Física I">
+            <div class="trade-info">
+              <p class="title">Física I</p>
+              <p class="author">Halliday &amp; Resnick</p>
+              <span class="status-pill aguardando">Recebido</span>
+              <div class="aux-label">Envio confirmado</div>
+              <div class="progress-row">
+                <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+                <span class="progress-pct">90%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sugestoesSection">
+        <div class="section-head">
+          <div class="left"><h2>Sugestões</h2></div>
+        </div>
+        <div class="suggestions">
+          <div class="suggestion-item">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=80&h=100&fit=crop" alt="Fundamentos">
+            <div class="suggestion-info">
+              <p class="title">Fundament...</p>
+              <p class="author">Halliday &amp; Resnick</p>
+              <span class="tag">ENGENHARIA</span>
+            </div>
+          </div>
+          <div class="suggestion-item">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=80&h=100&fit=crop" alt="Data Science">
+            <div class="suggestion-info">
+              <p class="title">Data Scien...</p>
+              <p class="author">Joel Grus</p>
+              <span class="tag">TI</span>
+            </div>
+          </div>
+          <div class="suggestion-item hidden-extra">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=80&h=100&fit=crop" alt="Arquitetura Limpa">
+            <div class="suggestion-info">
+              <p class="title">Arquitetura Limpa</p>
+              <p class="author">Robert C. Martin</p>
+              <span class="tag">TI</span>
+            </div>
+          </div>
+          <div class="suggestion-item hidden-extra">
+            <img class="book-cover" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=80&h=100&fit=crop" alt="Estatística Básica">
+            <div class="suggestion-info">
+              <p class="title">Estatística Básica</p>
+              <p class="author">Pedro A. Morettin</p>
+              <span class="tag">PEDAGOGIA</span>
+            </div>
+          </div>
+          <a href="#" class="see-all" style="display:block;text-align:center;" id="verMaisRecomendacoes">Ver mais recomendações</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPLORAR -->
+    <section>
+      <div class="explore-head">
+        <h2>Explorar Livros no Campus</h2>
+        <p class="sub">Livros disponíveis para troca imediata em São Paulo.</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-pill active" data-filter="todos">Todos</button>
+        <button class="filter-pill" data-filter="dados">Engenharia de Dados</button>
+        <button class="filter-pill" data-filter="pedagogia">Pedagogia</button>
+        <button class="filter-pill" data-filter="administracao">Administração</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <div class="book-card" data-category="dados">
+          <div class="cover-wrap">
+            <img class="cover" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=360&fit=crop" alt="Código Limpo">
+            <span class="new-badge">Novo</span>
+            <button class="bookmark-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E3A72" stroke-width="2"><path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+          <div class="body">
+            <p class="title">Código Limpo</p>
+            <p class="author">Robert C. Martin</p>
+            <div class="footer-row">
+              <div class="owner"><span class="mini-avatar">JB</span><span>João B.</span></div>
+              <button class="icon-btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-category="pedagogia">
+          <div class="cover-wrap">
+            <img class="cover" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=300&h=360&fit=crop" alt="História da Educação">
+            <button class="bookmark-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E3A72" stroke-width="2"><path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+          <div class="body">
+            <p class="title">História da Educação</p>
+            <p class="author">Maria Lúcia Aranha</p>
+            <div class="footer-row">
+              <div class="owner"><span class="mini-avatar">AS</span><span>Ana S.</span></div>
+              <button class="icon-btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-category="dados">
+          <div class="cover-wrap">
+            <img class="cover" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=360&fit=crop" alt="Engenharia de Software">
+            <button class="bookmark-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E3A72" stroke-width="2"><path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+          <div class="body">
+            <p class="title">Engenharia de Software</p>
+            <p class="author">Ian Sommerville</p>
+            <div class="footer-row">
+              <div class="owner"><span class="mini-avatar">BC</span><span>Bruno C.</span></div>
+              <button class="icon-btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card" data-category="administracao">
+          <div class="cover-wrap">
+            <img class="cover" src="https://images.unsplash.com/photo-1592496001020-d31bd830651f?w=300&h=360&fit=crop" alt="Pai Rico, Pai Pobre">
+            <button class="bookmark-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E3A72" stroke-width="2"><path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+          <div class="body">
+            <p class="title">Pai Rico, Pai Pobre</p>
+            <p class="author">Robert Kiyosaki</p>
+            <div class="footer-row">
+              <div class="owner"><span class="mini-avatar">ML</span><span>Maria L.</span></div>
+              <button class="icon-btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="load-more" id="loadMoreBtn">Carregar mais livros</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button class="fab" aria-label="Adicionar novo livro">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<script>
+  // Filtro de categorias (Todos / Engenharia de Dados / Pedagogia / Administração) + busca combinada
+  const filters = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('.book-card');
+  const searchInput = document.getElementById('searchInput');
+  let activeCategory = 'todos';
+
+  function applyBookFilters() {
+    const term = searchInput.value.trim().toLowerCase();
+    cards.forEach(card => {
+      const matchesCategory = activeCategory === 'todos' || card.dataset.category === activeCategory;
+      const text = card.querySelector('.title').textContent.toLowerCase() + ' ' + card.querySelector('.author').textContent.toLowerCase();
+      const matchesSearch = term === '' || text.includes(term);
+      card.style.display = (matchesCategory && matchesSearch) ? 'flex' : 'none';
+    });
+  }
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.filter;
+      applyBookFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyBookFilters);
+
+  // Botão "Carregar mais livros" (placeholder simples)
+  document.getElementById('loadMoreBtn').addEventListener('click', function () {
+    this.textContent = 'Nenhum livro adicional no momento';
+    this.disabled = true;
+  });
+
+  // "Ver Recomendações" leva até a seção de Sugestões
+  document.getElementById('verRecomendacoesBtn').addEventListener('click', () => {
+    document.getElementById('sugestoesSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // "Ver todas" expande/recolhe as trocas ativas ocultas
+  const verTodasTrocas = document.getElementById('verTodasTrocas');
+  verTodasTrocas.addEventListener('click', (e) => {
+    e.preventDefault();
+    const extras = document.querySelectorAll('.trade-card.hidden-extra');
+    const expanded = extras[0]?.classList.toggle('show');
+    extras.forEach(el => el.classList.toggle('show', expanded));
+    verTodasTrocas.textContent = expanded ? 'Ver menos' : 'Ver todas';
+  });
+
+  // "Ver mais recomendações" expande/recolhe sugestões ocultas
+  const verMaisRecomendacoes = document.getElementById('verMaisRecomendacoes');
+  verMaisRecomendacoes.addEventListener('click', (e) => {
+    e.preventDefault();
+    const extras = document.querySelectorAll('.suggestion-item.hidden-extra');
+    const expanded = extras[0]?.classList.toggle('show');
+    extras.forEach(el => el.classList.toggle('show', expanded));
+    verMaisRecomendacoes.textContent = expanded ? 'Ver menos' : 'Ver mais recomendações';
+  });
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>

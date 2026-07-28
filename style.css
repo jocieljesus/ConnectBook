@@ -1,0 +1,276 @@
+/* ============================================
+   1. RESET BÁSICO
+   Remove espaçamentos padrão do navegador para
+   termos mais controle sobre o layout.
+============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   2. VARIÁVEIS DE COR (cores institucionais)
+   Definir cores em variáveis facilita trocar
+   a paleta inteira em um só lugar.
+============================================ */
+:root {
+  --azul-senac: #0057A0;
+  --azul-escuro: #003A66;
+  --laranja-senac: #F7941D;
+  --cinza-claro: #F4F6F8;
+  --cinza-texto: #4A4A4A;
+  --branco: #FFFFFF;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--cinza-texto);
+  background-color: var(--cinza-claro);
+  line-height: 1.6;
+}
+
+/* ============================================
+   3. CABEÇALHO (HEADER)
+============================================ */
+header {
+  background-color: var(--azul-senac);
+  color: var(--branco);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--laranja-senac);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--laranja-senac);
+}
+
+/* ============================================
+   4. SEÇÃO PRINCIPAL (HERO)
+============================================ */
+.hero {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 25px auto;
+}
+
+.btn-laranja {
+  background-color: var(--laranja-senac);
+  color: var(--branco);
+  border: none;
+  padding: 14px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-laranja:hover {
+  background-color: #e08415;
+}
+
+/* ============================================
+   5. SEÇÃO DE LIVROS DISPONÍVEIS
+============================================ */
+.livros {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.livros h2 {
+  color: var(--azul-senac);
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 1.8rem;
+}
+
+.grid-livros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.card-livro {
+  background-color: var(--branco);
+  width: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.card-livro:hover {
+  transform: translateY(-5px);
+}
+
+.capa-livro {
+  background-color: var(--azul-senac);
+  color: var(--branco);
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.info-livro {
+  padding: 15px;
+}
+
+.info-livro h3 {
+  font-size: 1.1rem;
+  color: var(--azul-escuro);
+  margin-bottom: 5px;
+}
+
+.info-livro p {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.tag-genero {
+  display: inline-block;
+  background-color: var(--laranja-senac);
+  color: var(--branco);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.btn-trocar {
+  background-color: var(--azul-senac);
+  color: var(--branco);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-trocar:hover {
+  background-color: var(--azul-escuro);
+}
+
+/* ============================================
+   6. COMO FUNCIONA (3 PASSOS)
+============================================ */
+.como-funciona {
+  background-color: var(--branco);
+  padding: 60px 20px;
+}
+
+.como-funciona h2 {
+  text-align: center;
+  color: var(--azul-senac);
+  margin-bottom: 40px;
+  font-size: 1.8rem;
+}
+
+.passos {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.passo {
+  width: 250px;
+}
+
+.numero-passo {
+  background-color: var(--laranja-senac);
+  color: var(--branco);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 0 auto 15px auto;
+}
+
+.passo h3 {
+  color: var(--azul-escuro);
+  margin-bottom: 8px;
+}
+
+/* ============================================
+   7. RODAPÉ (FOOTER)
+============================================ */
+footer {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 25px;
+  font-size: 0.9rem;
+}
+
+footer span {
+  color: var(--laranja-senac);
+  font-weight: bold;
+}
+
+/* ============================================
+   8. RESPONSIVIDADE (telas pequenas)
+============================================ */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}

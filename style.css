@@ -240,19 +240,271 @@ nav a:hover {
 }
 
 /* ============================================
+   6.1 SEÇÃO DE DEPOIMENTOS
+============================================ */
+.depoimentos {
+  background-color: var(--cinza-claro);
+  padding: 60px 20px;
+}
+
+.depoimentos h2 {
+  text-align: center;
+  color: var(--azul-senac);
+  margin-bottom: 40px;
+  font-size: 1.8rem;
+}
+
+.grid-depoimentos {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.card-depoimento {
+  background-color: var(--branco);
+  width: 300px;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.texto-depoimento {
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.autor-depoimento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.autor-depoimento strong {
+  display: block;
+  color: var(--azul-escuro);
+  font-size: 0.9rem;
+}
+
+.autor-depoimento span {
+  font-size: 0.8rem;
+  color: var(--cinza-texto);
+}
+
+.avatar-depoimento {
+  background-color: var(--azul-senac);
+  color: var(--branco);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* ============================================
    7. RODAPÉ (FOOTER)
 ============================================ */
 footer {
   background-color: var(--azul-escuro);
   color: var(--branco);
-  text-align: center;
-  padding: 25px;
+  padding: 50px 40px 20px 40px;
   font-size: 0.9rem;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-coluna {
+  flex: 1;
+  min-width: 180px;
+}
+
+.footer-coluna h4 {
+  color: var(--laranja-senac);
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+.footer-coluna ul {
+  list-style: none;
+}
+
+.footer-coluna ul li {
+  margin-bottom: 10px;
+}
+
+.footer-coluna a {
+  color: var(--branco);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.footer-coluna a:hover {
+  color: var(--laranja-senac);
+  opacity: 1;
+}
+
+.footer-sobre p {
+  margin: 15px 0 20px 0;
+  opacity: 0.85;
+  max-width: 280px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.footer-social a:hover {
+  background-color: var(--laranja-senac);
+  opacity: 1;
+}
+
+.footer-contato li {
+  opacity: 0.85;
+}
+
+.footer-linha {
+  max-width: 1100px;
+  margin: 30px auto 20px auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-copy {
+  text-align: center;
+  opacity: 0.8;
+  font-size: 0.85rem;
 }
 
 footer span {
   color: var(--laranja-senac);
   font-weight: bold;
+}
+
+/* ============================================
+   7.1 MODAL DE DETALHES DO LIVRO
+============================================ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Classe adicionada via JavaScript para exibir o modal */
+.modal-overlay.modal-ativo {
+  display: flex;
+}
+
+.modal-caixa {
+  background-color: var(--branco);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--branco);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.modal-capa {
+  background-color: var(--azul-senac);
+  color: var(--branco);
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.modal-conteudo {
+  padding: 25px 25px 30px 25px;
+}
+
+.modal-conteudo h3 {
+  color: var(--azul-escuro);
+  font-size: 1.4rem;
+  margin: 10px 0 5px 0;
+}
+
+.modal-autor {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.modal-estado {
+  font-size: 0.85rem;
+  color: var(--azul-senac);
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.modal-sinopse {
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+.modal-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-cancelar {
+  background-color: transparent;
+  color: var(--cinza-texto);
+  border: 1px solid #ccc;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover {
+  background-color: var(--cinza-claro);
 }
 
 /* ============================================
@@ -272,5 +524,28 @@ footer span {
 
   .hero h1 {
     font-size: 1.8rem;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-sobre p {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
+  .modal-acoes {
+    flex-direction: column;
+  }
+
+  .modal-acoes button {
+    width: 100%;
   }
 }

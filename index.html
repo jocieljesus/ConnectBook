@@ -37,7 +37,13 @@
 
     <div class="grid-livros">
 
-      <div class="card-livro">
+      <div class="card-livro"
+           data-capa="📖"
+           data-genero="Ficção"
+           data-titulo="Dom Casmurro"
+           data-autor="Machado de Assis"
+           data-estado="Bom estado"
+           data-sinopse="Um clássico da literatura brasileira que narra a história de Bentinho e Capitu, mergulhando nas dúvidas e ciúmes do narrador.">
         <div class="capa-livro">📖</div>
         <div class="info-livro">
           <span class="tag-genero">Ficção</span>
@@ -47,7 +53,13 @@
         </div>
       </div>
 
-      <div class="card-livro">
+      <div class="card-livro"
+           data-capa="📗"
+           data-genero="Fantasia"
+           data-titulo="O Hobbit"
+           data-autor="J.R.R. Tolkien"
+           data-estado="Ótimo estado"
+           data-sinopse="Bilbo Bolseiro embarca em uma jornada inesperada rumo à Montanha Solitária, encontrando anões, elfos e um dragão pelo caminho.">
         <div class="capa-livro">📗</div>
         <div class="info-livro">
           <span class="tag-genero">Fantasia</span>
@@ -57,7 +69,13 @@
         </div>
       </div>
 
-      <div class="card-livro">
+      <div class="card-livro"
+           data-capa="📘"
+           data-genero="Poesia"
+           data-titulo="Cordel do Sertão"
+           data-autor="Autor Popular"
+           data-estado="Estado regular"
+           data-sinopse="Uma coletânea de cordéis que celebra a cultura nordestina, com versos rimados sobre a vida no sertão.">
         <div class="capa-livro">📘</div>
         <div class="info-livro">
           <span class="tag-genero">Poesia</span>
@@ -67,7 +85,13 @@
         </div>
       </div>
 
-      <div class="card-livro">
+      <div class="card-livro"
+           data-capa="📙"
+           data-genero="Tecnologia"
+           data-titulo="Introdução ao HTML"
+           data-autor="Autor Didático"
+           data-estado="Bom estado"
+           data-sinopse="Um guia introdutório para quem está começando a aprender a construir páginas web com HTML e CSS.">
         <div class="capa-livro">📙</div>
         <div class="info-livro">
           <span class="tag-genero">Tecnologia</span>
@@ -102,10 +126,179 @@
     </div>
   </section>
 
+  <!-- ===================== DEPOIMENTOS ===================== -->
+  <section class="depoimentos" id="depoimentos">
+    <h2>O que dizem nossos leitores</h2>
+    <div class="grid-depoimentos">
+
+      <div class="card-depoimento">
+        <p class="texto-depoimento">"Troquei três livros em uma semana e conheci gente com o mesmo gosto literário que eu. Recomendo muito!"</p>
+        <div class="autor-depoimento">
+          <div class="avatar-depoimento">L</div>
+          <div>
+            <strong>Letícia A.</strong>
+            <span>Estudante de Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-depoimento">
+        <p class="texto-depoimento">"Uma forma simples e sustentável de dar um novo destino aos livros parados na estante."</p>
+        <div class="autor-depoimento">
+          <div class="avatar-depoimento">R</div>
+          <div>
+            <strong>Rafael S.</strong>
+            <span>Professor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-depoimento">
+        <p class="texto-depoimento">"Achei o livro que eu procurava há meses e ainda fiz uma nova amizade. O ConnectBook é incrível!"</p>
+        <div class="autor-depoimento">
+          <div class="avatar-depoimento">M</div>
+          <div>
+            <strong>Marina P.</strong>
+            <span>Leitora assídua</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ===================== RODAPÉ ===================== -->
   <footer>
-    <p>Connect<span>Book</span> &copy; 2026 — Projeto didático criado para fins de aprendizado em sala de aula.</p>
+    <div class="footer-container">
+
+      <div class="footer-coluna footer-sobre">
+        <div class="logo">Connect<span>Book</span></div>
+        <p>Uma plataforma criada para conectar leitores e incentivar a troca
+           de livros de forma gratuita, simples e sustentável.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+
+      <div class="footer-coluna">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#">Início</a></li>
+          <li><a href="#livros">Livros</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-coluna">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#">Perguntas frequentes</a></li>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+          <li><a href="#">Fale conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-coluna">
+        <h4>Contato</h4>
+        <ul class="footer-contato">
+          <li>contato@connectbook.com.br</li>
+          <li>(61) 0000-0000</li>
+          <li>Formosa, Goiás — Brasil</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-linha"></div>
+
+    <p class="footer-copy">Connect<span>Book</span> &copy; 2026 — Projeto didático criado para fins de aprendizado em sala de aula.</p>
   </footer>
+
+  <!-- ===================== MODAL DE DETALHES DO LIVRO ===================== -->
+  <div class="modal-overlay" id="modalLivro">
+    <div class="modal-caixa">
+      <button class="modal-fechar" id="modalFechar" aria-label="Fechar">&times;</button>
+
+      <div class="modal-capa" id="modalCapa">📖</div>
+
+      <div class="modal-conteudo">
+        <span class="tag-genero" id="modalGenero">Ficção</span>
+        <h3 id="modalTitulo">Título do livro</h3>
+        <p class="modal-autor" id="modalAutor">Autor</p>
+        <p class="modal-estado" id="modalEstado">Estado de conservação</p>
+        <p class="modal-sinopse" id="modalSinopse">Sinopse do livro...</p>
+
+        <div class="modal-acoes">
+          <button class="btn-laranja" id="modalConfirmar">Confirmar interesse</button>
+          <button class="btn-cancelar" id="modalCancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPT DO MODAL ===================== -->
+  <script>
+    // Seleciona os elementos principais do modal
+    const modal = document.getElementById('modalLivro');
+    const modalCapa = document.getElementById('modalCapa');
+    const modalGenero = document.getElementById('modalGenero');
+    const modalTitulo = document.getElementById('modalTitulo');
+    const modalAutor = document.getElementById('modalAutor');
+    const modalEstado = document.getElementById('modalEstado');
+    const modalSinopse = document.getElementById('modalSinopse');
+
+    // Para cada card de livro, escuta o clique no botão "Quero trocar"
+    document.querySelectorAll('.card-livro').forEach((card) => {
+      const botao = card.querySelector('.btn-trocar');
+
+      botao.addEventListener('click', () => {
+        // Preenche o modal com os dados (data-*) do card clicado
+        modalCapa.textContent = card.dataset.capa;
+        modalGenero.textContent = card.dataset.genero;
+        modalTitulo.textContent = card.dataset.titulo;
+        modalAutor.textContent = card.dataset.autor;
+        modalEstado.textContent = card.dataset.estado;
+        modalSinopse.textContent = card.dataset.sinopse;
+
+        // Exibe o modal
+        modal.classList.add('modal-ativo');
+      });
+    });
+
+    // Fecha o modal ao clicar no "x"
+    document.getElementById('modalFechar').addEventListener('click', () => {
+      modal.classList.remove('modal-ativo');
+    });
+
+    // Fecha o modal ao clicar em "Cancelar"
+    document.getElementById('modalCancelar').addEventListener('click', () => {
+      modal.classList.remove('modal-ativo');
+    });
+
+    // Fecha o modal ao clicar fora da caixa (na área escura)
+    modal.addEventListener('click', (evento) => {
+      if (evento.target === modal) {
+        modal.classList.remove('modal-ativo');
+      }
+    });
+
+    // Confirmação simples (pode futuramente abrir um formulário de contato)
+    document.getElementById('modalConfirmar').addEventListener('click', () => {
+      alert('Interesse registrado! Em breve o outro leitor entrará em contato.');
+      modal.classList.remove('modal-ativo');
+    });
+
+    // Fecha o modal com a tecla ESC
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') {
+        modal.classList.remove('modal-ativo');
+      }
+    });
+  </script>
 
 </body>
 </html>
